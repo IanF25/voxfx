@@ -1,0 +1,55 @@
+name: Build VoxFX
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            name: mac
+          - os: windows-latest
+            name: windows
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        shell: bash
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+
+      - name: Compilar
+        shell: bash
+        run: cmake --build build --config Release --parallel 4
+
+      - name: Empaquetar (Mac)
+        if: runner.os == 'macOS'
+        run: |
+          ART=build/VoxFX_artefacts/Release
+          mkdir -p dist
+          cp -R "$ART/Standalone/VoxFX.app" dist/
+          cp -R "$ART/VST3/VoxFX.vst3" dist/
+          cp -R "$ART/AU/VoxFX.component" dist/
+          for item in dist/*; do codesign --force --deep --sign - "$item"; done
+          cp LEEME-MAC.txt dist/
+          ditto -c -k --keepParent dist VoxFX-mac.zip
+
+      - name: Empaquetar (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $art = "build/VoxFX_artefacts/Release"
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item "$art/Standalone/VoxFX.exe" dist/
+          Copy-Item "$art/VST3/VoxFX.vst3" dist/ -Recurse
+          Compress-Archive -Path dist/* -DestinationPath VoxFX-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VoxFX-${{ matrix.name }}
+          path: VoxFX-${{ matrix.name }}.zip

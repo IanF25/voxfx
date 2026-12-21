@@ -1,0 +1,30 @@
+VoxFX para Mac (Apple Silicon e Intel, macOS 11 o superior)
+=============================================================
+
+Contenido:
+  VoxFX.app        -> programa independiente (no necesita DAW)
+  VoxFX.vst3       -> plugin VST3 (Ableton, Reaper, Cubase, Bitwig...)
+  VoxFX.component  -> plugin Audio Unit (Logic Pro, GarageBand)
+
+1) Quitar el bloqueo de Gatekeeper
+   VoxFX no esta firmado con un certificado de Apple, asi que macOS lo bloquea
+   la primera vez. Abri la app Terminal en esta carpeta y ejecuta:
+
+       xattr -cr VoxFX.app VoxFX.vst3 VoxFX.component
+
+   (Alternativa: clic derecho sobre VoxFX.app > Abrir > Abrir.)
+
+2) Usar el programa
+   Abri VoxFX.app. macOS te va a pedir permiso para usar el microfono: acepta.
+   Usa auriculares y toca el boton MIC para escucharte.
+
+3) Instalar los plugins
+   Copia los archivos a estas carpetas (en Finder: Ir > Ir a la carpeta...):
+
+       VoxFX.vst3       ->  ~/Library/Audio/Plug-Ins/VST3/
+       VoxFX.component  ->  ~/Library/Audio/Plug-Ins/Components/
+
+   Despues reabri tu DAW. En Logic puede hacer falta reiniciar la Mac
+   o ejecutar en Terminal:  killall -9 AudioComponentRegistrar
+
+Presets propios: se guardan en Documentos/VoxFX/Presets

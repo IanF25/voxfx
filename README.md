@@ -23,16 +23,13 @@ Instala el compilador de Apple. Si dice que ya está instalado, seguí.
 Instala Homebrew. Si ya lo tenés, salteá este paso. Al terminar, Homebrew muestra un par de comandos (`echo ... >> ~/.zprofile` y `eval ...`): copialos y correlos.
 
 ```bash
-brew install cmake gh
+brew install cmake
 ```
 
 ### 2. Bajar el proyecto
 
-El repo es privado, así que primero iniciá sesión en GitHub (elegí *GitHub.com → HTTPS → Login with a web browser*):
-
 ```bash
-gh auth login
-gh repo clone IanF25/voxfx
+git clone https://github.com/IanF25/voxfx.git
 cd voxfx
 ```
 

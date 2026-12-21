@@ -2,6 +2,10 @@
 
 Plugin de efectos para voz con interfaz propia. Funciona como **programa independiente** (no necesitás Ableton ni ningún DAW) y también como plugin **VST3** y **AU** (Mac).
 
+## ⬇️ Descargar (ya compilado)
+
+**[Bajá la última versión acá](https://github.com/IanF25/voxfx/releases/latest)**: `VoxFX-mac.zip` (Apple Silicon e Intel) o `VoxFX-windows.zip`. No hace falta compilar nada.
+
 **Efectos:** ganancia, noise gate, low cut, de-esser, compresor, autotune (con tonalidad y velocidad), pitch ±12 semitonos, formantes, robot, drive, radio/teléfono, chorus, doblador de voz, delay y reverb. Incluye 18 presets de fábrica y podés guardar los tuyos.
 
 ---
